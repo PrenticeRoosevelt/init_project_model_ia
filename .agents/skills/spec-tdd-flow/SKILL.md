@@ -1,11 +1,10 @@
 ---
 name: spec-tdd-flow
-description: Implementa funcionalidades a partir de docs/SPEC.md e docs/STATE.md usando TDD em fatias verticais curtas para economizar tokens.
+description: Executa tarefas do STATE.md em fatias verticais com TDD e mantém documentação enxuta.
 ---
-Quando acionada para implementar uma funcionalidade ou corrigir um bug:
-1. **Leia apenas o necessário:** Consulte `@docs/STATE.md` e apenas a seção correspondente em `@docs/SPEC.md`.
-2. **Fatias verticais (TDD):** Não crie camadas inteiras de uma vez (ex: todos os models, depois todos os services). Escolha **1 comportamento único** do escopo:
-   - Escreva primeiro o teste automatizado mínimo para esse comportamento (Red).
-   - Escreva o código mínimo para o teste passar (Green).
-   - Rode apenas o teste daquele arquivo e ajuste se necessário (Refactor).
-3. **Checkpoint:** Ao concluir a fatia, atualize `@docs/STATE.md` marcando o item concluído, registrando o próximo passo e recomendando abrir uma **New Conversation** se o chat já tiver mais de 10 turnos.
+Ao executar uma tarefa:
+1. Leia `@STATE.md` e apenas a seção correspondente de `@docs/SPEC.md`.
+2. Registre a tarefa em **Em Andamento (Foco Ativo)** no `@STATE.md`, listando arquivos alvo e subtarefas.
+3. Implemente em fatias verticais curtas (TDD): escreva o teste mínimo (Red) -> escreva o código mínimo (Green) -> rode o teste pontual e valide o lint (Refactor).
+4. Se criar um novo diretório/módulo relevante em `src/`, crie seu `README.md` curto (< 60 linhas) seguindo o padrão de `@GEMINI.md`.
+5. Ao concluir, registre a tarefa em **Histórico Concluído (Resumo)** no `@STATE.md` (1 linha), atualize *Em Andamento* para o próximo item e recomende `/compact` ou **New Conversation** se houver troca de módulo.
