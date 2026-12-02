@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+venv/
+dist/
+build/
+.next/
+__pycache__/
+.godot/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.DS_Store
