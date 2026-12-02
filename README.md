@@ -25,5 +25,5 @@
 ```
 
 ## Convenções para IAs e Contribuidores
-- Todo módulo relevante em `src/` deve conter um `README.md` curto (< 60 linhas) descrevendo: **Propósito**, **Arquivos Principais**, **Contratos (Entrada/Saída)** e **Como Testar**.
+- Todo módulo relevante em `src/` deve conter um `README.md` curto (< 200 linhas) descrevendo: **Propósito**, **Arquivos Principais**, **Contratos (Entrada/Saída)** e **Como Testar**.
 - Consulte `@STATE.md` antes de iniciar qualquer alteração para manter continuidade e evitar retrabalho.
