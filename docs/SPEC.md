@@ -1,7 +1,7 @@
 # Especificação Técnica — [NOME_DO_PROJETO]
 
 ## 1. Problema e Objetivo
-- [Preenchido após entrevista com `grill-me`]
+- [Preenchido após entrevista de descoberta]
 
 ## 2. Escopo do MVP
 - [ ] Funcionalidade 1: ...

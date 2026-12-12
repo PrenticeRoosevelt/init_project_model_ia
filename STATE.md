@@ -3,22 +3,22 @@
 - **Fase Atual:** 0 - Descoberta
 - **Tarefa Ativa:** [INIT-01] Levantamento de Requisitos
 - **Status:** Aguardando início
-- **Atualizado em:** 2026-12-01
+- **Atualizado em:** 2026-12-12
 
 ---
 
 ## Em Andamento (Foco Ativo)
-- **Objetivo:** Definir escopo, stack e contratos iniciais via `grill-me`.
-- **Arquivos Alvo:** `GEMINI.md`, `README.md`, `docs/SPEC.md`, `STATE.md`
+- **Objetivo:** Definir escopo, stack e contratos iniciais via entrevista de descoberta (`discovery-interview`).
+- **Arquivos Alvo:** `AGENTS.md`, `README.md`, `docs/SPEC.md`, `STATE.md`
 - **Subtarefas:**
   - [ ] Responder às perguntas de descoberta
   - [ ] Validar `docs/SPEC.md` gerado
-- **Próximo Passo Imediato:** Digitar `iniciar` no chat do Antigravity.
+- **Próximo Passo Imediato:** Digitar `iniciar` no chat do agente (Claude Code, Codex ou Antigravity).
 
 ---
 
 ## Fila de Execução (Backlog)
-- [ ] **[INIT-01]** Conduzir entrevista com `grill-me` e preencher `GEMINI.md`, `README.md` e `docs/SPEC.md`.
+- [ ] **[INIT-01]** Conduzir a entrevista de descoberta e preencher `AGENTS.md`, `README.md` e `docs/SPEC.md`.
 
 ---
 

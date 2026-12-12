@@ -8,25 +8,31 @@
 
 ## O que é este modelo?
 
-O **`init_project_model_ia`** é um template base para iniciar projetos de software com apoio de agentes de IA (como **Antigravity / `agy`**, **Gemini CLI**, **Codex** e **Claude Code**), evitando *"vibe coding"* desorganizado e desperdício de contexto/tokens.
+O **`init_project_model_ia`** é um template base para iniciar projetos de software com apoio de agentes de IA, evitando *"vibe coding"* desorganizado e desperdício de contexto/tokens. Funciona com **Claude Code**, **Codex** e **Antigravity (`agy`) / Gemini**.
 
-Ele combina três pilares:
-1. **Descoberta antes do código (Fase 0):** uma entrevista estruturada (`grill-me`) esclarece escopo, bordas e o que fica fora do MVP antes de gerar código.
-2. **Especificação e memória viva (`docs/SPEC.md` + `STATE.md`):** o estado atual, decisões técnicas e fila de tarefas ficam persistidos em Markdown enxuto, permitindo retomar em chats limpos sem reenviar histórico longo.
-3. **Execução em fatias verticais com TDD (Fase 1):** cada tarefa é implementada no ciclo `Red → Green → Refactor` com leitura cirúrgica e documentação modular curta.
+**Você não precisa saber usar skills, comandos ou o fluxo.** A IA conduz: avisa quando está usando um procedimento e, no fim de toda resposta, diz exatamente o que você deve digitar ou fazer em seguida (bloco `### Próximo Passo`).
+
+Ele combina quatro pilares:
+1. **Descoberta antes do código (Fase 0):** uma entrevista estruturada esclarece escopo, bordas e o que fica fora do MVP antes de gerar código.
+2. **Especificação e memória viva (`docs/SPEC.md` + `STATE.md`):** estado, decisões e fila de tarefas ficam em Markdown enxuto, permitindo retomar em conversas limpas sem reenviar histórico longo.
+3. **Execução em fatias verticais com TDD (Fase 1):** cada tarefa segue `Red → Green → Refactor`, com a menor mudança que resolve (sem abstrações ou dependências desnecessárias).
+4. **Guia na tela:** a sessão orienta o usuário o tempo todo, sem exigir conhecimento do fluxo.
 
 ## Estrutura do Template
 
 | Arquivo / Pasta | Papel no fluxo |
 | :--- | :--- |
-| [`START_HERE.md`](START_HERE.md) | Resumo rápido dos comandos para iniciar e conduzir o projeto no chat. |
-| [`STATE.md`](STATE.md) | Memória viva do projeto: fase atual, foco ativo, fila de execução, decisões técnicas e histórico. |
-| [`docs/SPEC.md`](docs/SPEC.md) | Especificação técnica, escopo do MVP, fora de escopo e contratos de dados/APIs. |
-| [`GEMINI.md`](GEMINI.md) | Identidade do projeto, comandos de build/teste/lint e protocolo de economia de tokens. |
-| [`.agents/rules/conductor.md`](.agents/rules/conductor.md) | Regra `always_on` que transforma a IA em um Condutor Técnico passo a passo. |
-| [`.agents/rules/token-economy.md`](.agents/rules/token-economy.md) | Regra `always_on` de leitura cirúrgica, validação de contratos e logs enxutos. |
-| [`.agents/skills/spec-tdd-flow/SKILL.md`](.agents/skills/spec-tdd-flow/SKILL.md) | Skill de implementação em fatias verticais com TDD na Fase 1. |
-| `.gitignore`, `.geminiignore`, `.antigravityignore` | Padrões para evitar leitura/versionamento de builds, dependências e segredos. |
+| [`AGENTS.md`](AGENTS.md) | **Fonte única de regras** para os três agentes: identidade do projeto, papel de Condutor, guia na tela e economia de tokens. |
+| [`CLAUDE.md`](CLAUDE.md) | Aponta o Claude Code para `AGENTS.md` (ele só lê `AGENTS.md` quando não há `CLAUDE.md`). |
+| [`GEMINI.md`](GEMINI.md) | Aponta o Antigravity/Gemini para `AGENTS.md`. |
+| [`START_HERE.md`](START_HERE.md) | Resumo rápido para iniciar e conduzir o projeto no chat. |
+| [`STATE.md`](STATE.md) | Memória viva: fase atual, foco ativo, fila de execução, decisões e histórico. |
+| [`docs/SPEC.md`](docs/SPEC.md) | Especificação técnica, escopo do MVP, fora de escopo e contratos. |
+| [`.agents/skills/discovery-interview/SKILL.md`](.agents/skills/discovery-interview/SKILL.md) | Procedimento da Fase 0 (entrevista de descoberta). Não exige instalar nada. |
+| [`.agents/skills/spec-tdd-flow/SKILL.md`](.agents/skills/spec-tdd-flow/SKILL.md) | Procedimento da Fase 1 (fatias verticais, TDD e simplicidade). |
+| `.gitignore`, `.geminiignore`, `.antigravityignore` | Evitam versionar ou ler builds, dependências e segredos. |
+
+Os procedimentos ficam em `.agents/skills/`. Antigravity e Codex os reconhecem como skills; o Claude Code não procura essa pasta, então `AGENTS.md` manda a IA ler o arquivo diretamente. Para você, não muda nada.
 
 ## Como usar este modelo em um novo projeto
 
@@ -39,35 +45,40 @@ cd meu-projeto
 rm -rf .git && git init
 ```
 
-### 2. (Opcional recomendado) Instale a skill `grill-me`
-Se ainda não tiver a skill global `grill-me` instalada:
-
-```bash
-npx skills add mattpocock/skills --skill grill-me -g
-```
-
-> Caso não esteja instalada, a regra [`conductor.md`](.agents/rules/conductor.md) possui um fallback automático para conduzir a entrevista crítica diretamente.
+### 2. Abra a pasta no agente de sua preferência
+Claude Code, Codex ou Antigravity. Nada precisa ser instalado além do próprio agente.
 
 ### 3. Inicie a Fase 0 (Descoberta)
-Abra o projeto no **Antigravity (`agy`)** ou em outro agente compatível e digite no chat:
+Digite no chat:
 
 ```text
 iniciar
 ```
 
-A IA vai entrevistar você para definir o problema, stack, escopo do MVP e contratos, e preencherá automaticamente [`GEMINI.md`](GEMINI.md), [`docs/SPEC.md`](docs/SPEC.md), [`STATE.md`](STATE.md) e este `README.md` (já removendo estas instruções do template).
+A IA entrevista você (2 a 3 perguntas por vez) para definir problema, stack, escopo do MVP e contratos. Depois de você aprovar, ela preenche [`AGENTS.md`](AGENTS.md), [`docs/SPEC.md`](docs/SPEC.md), [`STATE.md`](STATE.md) e este `README.md` (já removendo estas instruções).
 
 ### 4. Execute a Fase 1 (Implementação com TDD)
-Após aprovar a especificação inicial, abra uma **New Conversation** (para começar com contexto limpo) e digite:
+A IA vai pedir que você comece uma conversa limpa e dirá o comando certo para o seu agente. Em seguida, digite:
 
 ```text
 executar próximo passo
 ```
 
-A IA lerá `STATE.md` e `docs/SPEC.md`, implementará um item da `Fila de Execução` por vez com TDD e atualizará o progresso ao concluir.
+Ela lê `STATE.md` e `docs/SPEC.md`, implementa um item da *Fila de Execução* por vez com TDD e atualiza o progresso.
 
-### 5. Mantenha o contexto leve entre módulos
-Sempre que mudar de módulo/assunto ou a conversa ficar longa, aceite a recomendação de rodar `/compact` ou abrir uma **New Conversation** — o [`STATE.md`](STATE.md) preserva o ponto exato de retomada.
+### 5. Mantenha o contexto leve
+Ao mudar de módulo ou quando a conversa ficar longa, a IA salva o ponto de retomada em `STATE.md` e avisa o que fazer:
+
+| Agente | Contexto limpo |
+| :--- | :--- |
+| Claude Code | `/clear` (ou `/compact`) |
+| Codex | `/new` (ou `/compact`) |
+| Antigravity | **New Conversation** |
+
+Depois, digite `continuar`.
+
+## Créditos
+As regras de simplicidade da Fase 1 são adaptadas da skill [ponytail](https://github.com/DietrichGebert/ponytail) (licença MIT).
 
 ---
 <!-- FIM_INSTRUCOES_TEMPLATE -->
@@ -100,4 +111,5 @@ Sempre que mudar de módulo/assunto ou a conversa ficar longa, aceite a recomend
 
 ## Convenções para IAs e Contribuidores
 - Todo módulo relevante em `src/` deve conter um `README.md` curto (< 200 linhas) descrevendo: **Propósito**, **Arquivos Principais**, **Contratos (Entrada/Saída)** e **Como Testar**.
-- Consulte `@STATE.md` antes de iniciar qualquer alteração para manter continuidade e evitar retrabalho.
+- Consulte `STATE.md` antes de iniciar qualquer alteração para manter continuidade e evitar retrabalho.
+- As regras para agentes de IA estão em `AGENTS.md` (fonte única).
