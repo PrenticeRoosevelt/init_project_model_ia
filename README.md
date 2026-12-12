@@ -30,6 +30,7 @@ Ele combina quatro pilares:
 | [`docs/SPEC.md`](docs/SPEC.md) | Especificação técnica, escopo do MVP, fora de escopo e contratos. |
 | [`.agents/skills/discovery-interview/SKILL.md`](.agents/skills/discovery-interview/SKILL.md) | Procedimento da Fase 0: usa `grill-me` (recomendada) e tem roteiro próprio se ela não estiver instalada. |
 | [`.agents/skills/spec-tdd-flow/SKILL.md`](.agents/skills/spec-tdd-flow/SKILL.md) | Procedimento da Fase 1 (fatias verticais, TDD e simplicidade). |
+| [`.github/TESTE_DO_TEMPLATE.md`](.github/TESTE_DO_TEMPLATE.md) | Roteiro para quem edita o template testar o fluxo nos três agentes. |
 | `.gitignore`, `.geminiignore`, `.antigravityignore` | Evitam versionar ou ler builds, dependências e segredos. |
 
 Os procedimentos ficam em `.agents/skills/`. Antigravity e Codex os reconhecem como skills; o Claude Code não procura essa pasta, então `AGENTS.md` manda a IA ler o arquivo diretamente. Para você, não muda nada.

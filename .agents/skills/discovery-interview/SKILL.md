@@ -22,6 +22,7 @@ Pare de perguntar quando conseguir preencher tudo abaixo sem chutar. Se o usuár
 
 ## 2. Ao terminar
 1. Mostre um resumo curto (problema, MVP, fora de escopo, stack) e peça: `👉 Ação sua: responda "aprovado" ou diga o que ajustar.`
+   - **Opcional:** se o ambiente tiver uma ferramenta de mapa mental (por exemplo o conector Brainstorm *context-map*), ofereça em 1 linha mostrar o resumo como mapa. Avise que o conteúdo é enviado a esse serviço externo. Só crie se o usuário disser sim, e nunca com dados sensíveis. Sem a ferramenta, não mencione.
 2. Após a aprovação, escreva:
    - `AGENTS.md`, seção 1: projeto, stack, comandos.
    - `README.md`: remova **todo** o bloco `INICIO_INSTRUCOES_TEMPLATE` … `FIM_INSTRUCOES_TEMPLATE` e preencha o template restante.
