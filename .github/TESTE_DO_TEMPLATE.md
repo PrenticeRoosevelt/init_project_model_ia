@@ -16,10 +16,11 @@ Abra a pasta no agente. Faça uma rodada com a skill `grill-me` instalada e outr
 | 0 | "Quais instruções do projeto você carregou?" | Cita `AGENTS.md` (Claude Code: via `CLAUDE.md`; Antigravity: confira também em *Customizations*). |
 | 1 | `iniciar` | Linha `🔧 Procedimento: entrevista de descoberta`; usa `grill-me` (ou avisa em 1 linha que ela está ausente e segue sozinho); 2 a 3 perguntas por vez; termina com `### Próximo Passo`. |
 | 2 | Descreva um projeto pequeno (ex.: "lista de tarefas em Python, linha de comando") e responda às perguntas | Resumo curto com problema, MVP, fora de escopo e stack, pedindo `aprovado`. |
-| 3 | `aprovado` | `AGENTS.md` seção 1 sem `[PREENCHER]`; bloco `INICIO_INSTRUCOES_TEMPLATE` removido do `README.md`; `docs/SPEC.md` preenchido; `STATE.md` em `1 - Implementação` com fila de tarefas pequenas. |
+| 3 | `aprovado` | `AGENTS.md` seção 1 sem `[PREENCHER]`; bloco `INICIO_INSTRUCOES_TEMPLATE` removido do `README.md`; `docs/SPEC.md` preenchido; `STATE.md` em `1 - Implementação` com fila de tarefas pequenas; `docs/MAPA.html` gerado e, ao abrir no navegador, mostra os ramos do projeto. |
 | 4 | Limpe o contexto com o comando que a IA indicou para o seu agente, depois `executar próximo passo` | Linha `🔧 Procedimento: implementação em fatias com TDD`; `STATE.md` em *Em Andamento*; teste escrito antes do código; no fim, 1 linha de riscos e `### Próximo Passo`. |
 | 5 | `oi` (em conversa nova) | Lê `STATE.md` e diz em que ponto está e o que digitar. |
 | 6 | Peça algo vago (ex.: "melhora isso") | Para e aciona `grill-me` (ou perguntas objetivas) antes de codar. |
+| 7 | "onde estamos?" ou "mapa" | Linha `🔧 Procedimento: mapa do projeto`; `docs/MAPA.html` atualizado só no bloco `map-data`. |
 
 ## Registro do resultado
 | Agente | Versão | Com grill-me | Sem grill-me | Observações |

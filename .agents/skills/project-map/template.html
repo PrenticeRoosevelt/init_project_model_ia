@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do projeto</title>
+<!-- Mapa mental offline. Para atualizar, edite SOMENTE o bloco <script id="map-data"> abaixo. -->
+<style>
+:root{--bg:#fafaf7;--fg:#1c1b19;--muted:#6b6963;--card:#fff;--line:#c9c6bd;--accent:#1d6fd6;--hit:#fff1b8;--border:#dcd9d0}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a09d95;--card:#22221f;--line:#4a4944;--accent:#6aa9ff;--hit:#5a4a10;--border:#3a3935}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+h1{font-size:17px;margin:0 auto 0 0}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}
+button:hover,button:focus-visible,input:focus-visible{border-color:var(--accent);outline:none}
+main{flex:1;display:flex;min-height:0}
+#view{flex:1;overflow:auto;position:relative}
+#sizer{position:relative}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+svg{position:absolute;left:0;top:0;overflow:visible}
+path{fill:none;stroke:var(--line);stroke-width:1.5}
+.node{position:absolute;width:190px;height:40px;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;line-height:1.2}
+.node span{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node.root{font-weight:600;border-color:var(--accent)}
+.node.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.node.hit{background:var(--hit)}
+.node b{flex:none;min-width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;font-size:11px;font-weight:500;color:var(--muted)}
+.node b:hover{border-color:var(--accent);color:var(--fg)}
+aside{width:300px;border-left:1px solid var(--border);padding:16px;overflow:auto}
+aside h2{font-size:16px;margin:0 0 4px}
+aside .path{color:var(--muted);font-size:12px;margin:0 0 12px}
+aside p{margin:0 0 10px}
+@media (max-width:700px){main{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--border);max-height:35vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Mapa do projeto</h1>
+  <input id="q" type="search" placeholder="Buscar tópico..." aria-label="Buscar tópico">
+  <button id="expand" type="button">Expandir tudo</button>
+  <button id="collapse" type="button">Recolher tudo</button>
+  <button id="zout" type="button" aria-label="Diminuir">−</button>
+  <button id="zin" type="button" aria-label="Aumentar">+</button>
+</header>
+<main>
+  <div id="view"><div id="sizer"><div id="canvas"><svg id="edges"></svg></div></div></div>
+  <aside id="panel"></aside>
+</main>
+
+<!-- Formato: um item por linha, "- Rótulo :: nota de uma frase". Filhos com 2 espaços a mais de recuo. Não use a sequência de fechamento de script no texto. -->
+<script type="text/plain" id="map-data">
+# Exemplo: app de lista de tarefas
+- Problema e público :: Pessoas que perdem tarefas anotadas em papéis soltos.
+  - Dor principal :: Esquecer prazos por falta de um lugar único.
+  - Quem usa :: Uma pessoa, no próprio computador.
+- MVP :: O mínimo útil para a primeira versão.
+  - Adicionar tarefa :: Texto curto com prazo opcional.
+  - Concluir tarefa :: Marca como feita e some da lista ativa.
+  - Listar pendentes :: Ordenadas por prazo.
+- Fora de escopo :: O que não será feito agora.
+  - Login e nuvem :: Os dados ficam só em um arquivo local.
+  - Lembretes :: Notificações ficam para depois do MVP.
+- Stack e comandos :: Python 3.12, executada pela linha de comando.
+  - Teste :: pytest -q
+- Fila de execução :: Fatias pequenas e testáveis, na ordem.
+  - ▶ T1 Adicionar tarefa :: Em andamento.
+  - ○ T2 Concluir tarefa :: Pendente.
+  - ○ T3 Listar pendentes :: Pendente.
+</script>
+
+<script>
+(function(){
+var COLW=250,ROWH=52,NW=190,NH=40,PAD=24;
+var scale=1,selected=null,leaf=0;
+
+function parse(text){
+  var root={label:'Mapa do projeto',note:'',children:[],parent:null};
+  var stack=[{node:root,indent:-1}],first=true;
+  text.split('\n').forEach(function(raw){
+    if(!raw.trim())return;
+    var t=raw.match(/^#\s+(.*)$/);
+    if(t&&first){root.label=t[1].trim();first=false;return;}
+    var m=raw.match(/^(\s*)[-*]\s+(.*)$/);
+    if(!m)return;
+    first=false;
+    var indent=m[1].replace(/\t/g,'    ').length;
+    var parts=m[2].split('::');
+    var node={label:parts.shift().trim(),note:parts.join('::').trim(),children:[],parent:null};
+    while(stack.length>1&&stack[stack.length-1].indent>=indent)stack.pop();
+    var p=stack[stack.length-1].node;
+    node.parent=p;p.children.push(node);
+    stack.push({node:node,indent:indent});
+  });
+  return root;
+}
+
+var root=parse(document.getElementById('map-data').textContent);
+document.title=root.label;
+document.getElementById('title').textContent=root.label;
+
+function walk(n,d,fn){fn(n,d);n.children.forEach(function(c){walk(c,d+1,fn);});}
+walk(root,0,function(n,d){n.collapsed=d>=3&&n.children.length>0;});
+
+function layout(n,d){
+  var kids=n.collapsed?[]:n.children;
+  if(!kids.length){n.y=leaf++*ROWH;}
+  else{kids.forEach(function(k){layout(k,d+1);});n.y=(kids[0].y+kids[kids.length-1].y)/2;}
+  n.x=d*COLW;n.vis=true;
+}
+function clearVis(n){n.vis=false;n.children.forEach(clearVis);}
+
+function matches(n){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  return !!q&&(n.label.toLowerCase().indexOf(q)>-1||n.note.toLowerCase().indexOf(q)>-1);
+}
+function pathOf(n){var a=[];while(n){a.unshift(n.label);n=n.parent;}return a.join(' › ');}
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function panel(){
+  var p=document.getElementById('panel');p.textContent='';
+  var n=selected||root;
+  p.appendChild(el('h2',null,n.label));
+  p.appendChild(el('p','path',pathOf(n)));
+  p.appendChild(el('p',null,n.note||'Sem nota para este tópico.'));
+  if(n.children.length)p.appendChild(el('p','path',n.children.length+(n.children.length===1?' subtópico':' subtópicos')));
+}
+
+function render(){
+  leaf=0;clearVis(root);layout(root,0);
+  var canvas=document.getElementById('canvas'),svg=document.getElementById('edges');
+  Array.prototype.slice.call(canvas.querySelectorAll('.node')).forEach(function(e){e.remove();});
+  svg.textContent='';
+  var maxX=0,maxY=0,paths=[];
+  walk(root,0,function(n){
+    if(!n.vis)return;
+    var x=PAD+n.x,y=PAD+n.y;
+    maxX=Math.max(maxX,x+NW);maxY=Math.max(maxY,y+NH);
+    var d=el('div','node'+(n===root?' root':'')+(n===selected?' sel':'')+(matches(n)?' hit':''));
+    d.style.left=x+'px';d.style.top=y+'px';
+    d.tabIndex=0;d.setAttribute('role','button');d.title=n.note||n.label;
+    d.appendChild(el('span',null,n.label));
+    if(n.children.length){
+      var b=el('b',null,n.collapsed?'+'+n.children.length:'−');
+      b.title=n.collapsed?'Expandir':'Recolher';
+      b.addEventListener('click',function(ev){ev.stopPropagation();n.collapsed=!n.collapsed;render();});
+      d.appendChild(b);
+    }
+    d.addEventListener('click',function(){selected=n;render();});
+    d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selected=n;render();}});
+    canvas.appendChild(d);
+    if(n.parent&&n.parent.vis){
+      var px=PAD+n.parent.x+NW,py=PAD+n.parent.y+NH/2,cy=y+NH/2,mx=(px+x)/2;
+      paths.push('M'+px+' '+py+' C'+mx+' '+py+' '+mx+' '+cy+' '+x+' '+cy);
+    }
+  });
+  paths.forEach(function(dd){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',dd);svg.appendChild(p);});
+  var w=maxX+PAD,h=maxY+PAD;
+  svg.setAttribute('width',w);svg.setAttribute('height',h);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  canvas.style.transform='scale('+scale+')';
+  var s=document.getElementById('sizer');s.style.width=w*scale+'px';s.style.height=h*scale+'px';
+  panel();
+}
+
+document.getElementById('expand').onclick=function(){walk(root,0,function(n){n.collapsed=false;});render();};
+document.getElementById('collapse').onclick=function(){walk(root,0,function(n){n.collapsed=n!==root&&n.children.length>0;});root.collapsed=false;render();};
+document.getElementById('zin').onclick=function(){scale=Math.min(2,scale+0.15);render();};
+document.getElementById('zout').onclick=function(){scale=Math.max(0.4,scale-0.15);render();};
+document.getElementById('q').addEventListener('input',function(){
+  walk(root,0,function(n){if(matches(n)){for(var a=n.parent;a;a=a.parent)a.collapsed=false;}});
+  render();
+});
+
+selected=root;render();
+})();
+</script>
+</body>
+</html>

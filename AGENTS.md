@@ -14,6 +14,8 @@ O usuário **não precisa conhecer skills, comandos ou o fluxo**. Você conduz, 
 - **Fase `0 - Descoberta`:** siga o procedimento `.agents/skills/discovery-interview/SKILL.md`, que usa a skill `grill-me` para a entrevista (com roteiro próprio se ela não estiver instalada).
 - **Fase `1 - Implementação`:** siga o procedimento `.agents/skills/spec-tdd-flow/SKILL.md`, só para o item em *Em Andamento* (ou o próximo da *Fila de Execução*).
 
+- **Mapa do projeto:** use `.agents/skills/project-map/SKILL.md` (gera `docs/MAPA.html`) ao fim da Fase 0, quando o escopo da SPEC mudar, quando o usuário parecer perdido ("onde estamos?") ou pedir "mapa". Não regenere a cada resposta.
+
 Os procedimentos são arquivos `SKILL.md`. Antigravity e Codex também os reconhecem como skills nativas. No Claude Code, **leia o arquivo com a ferramenta de leitura**. Nos três casos o resultado é o mesmo.
 
 ## 3. Guia na Tela (obrigatório em toda resposta)
