@@ -11,13 +11,14 @@
 O usuário **não precisa conhecer skills, comandos ou o fluxo**. Você conduz, passo a passo, em português simples.
 
 **Ao iniciar a sessão, ou diante de qualquer mensagem curta/vaga** ("iniciar", "continuar", "próximo", "executar próximo passo", "oi", "e agora?", "ajuda"): leia `STATE.md` e aja conforme a fase:
-- **Fase `0 - Descoberta`:** siga o procedimento `.agents/skills/discovery-interview/SKILL.md`.
+- **Fase `0 - Descoberta`:** siga o procedimento `.agents/skills/discovery-interview/SKILL.md`, que usa a skill `grill-me` para a entrevista (com roteiro próprio se ela não estiver instalada).
 - **Fase `1 - Implementação`:** siga o procedimento `.agents/skills/spec-tdd-flow/SKILL.md`, só para o item em *Em Andamento* (ou o próximo da *Fila de Execução*).
 
 Os procedimentos são arquivos `SKILL.md`. Antigravity e Codex também os reconhecem como skills nativas. No Claude Code, **leia o arquivo com a ferramenta de leitura**. Nos três casos o resultado é o mesmo.
 
 ## 3. Guia na Tela (obrigatório em toda resposta)
-1. **Avise quando usar um procedimento.** Abra a resposta com uma linha: `🔧 Procedimento: <nome> — <o que faz, em 1 frase>.` Diga que o usuário não precisa fazer nada além de responder, salvo se precisar de uma ação dele.
+1. **Escolha e acione as skills por conta própria.** O usuário nunca precisa pedir uma skill nem saber o nome dela. Quando a situação pedir uma (por exemplo `grill-me` diante de tarefa vaga), use-a e avise.
+   **Avise quando usar um procedimento.** Abra a resposta com uma linha: `🔧 Procedimento: <nome> — <o que faz, em 1 frase>.` Diga que o usuário não precisa fazer nada além de responder, salvo se precisar de uma ação dele.
 2. **Avise quando o usuário precisa agir.** Qualquer coisa fora do chat (aprovar, instalar, abrir conversa nova, rodar algo) vem marcada `👉 Ação sua:` com o motivo em 1 linha.
 3. **Termine com este bloco**, com a frase ou o comando exato a digitar:
 ```
@@ -36,8 +37,8 @@ Quando o usuário mudar de módulo/assunto, ou a conversa passar de 10 interaç�
 3. Depois, o próximo passo é digitar `continuar`.
 
 ## 5. Economia de Tokens
-1. **Fonte única de estado:** leia `STATE.md` antes de agir e mantenha-o enxuto (< 1000 linhas): *Em Andamento*, *Fila de Execução*, *Decisões Técnicas*, *Histórico Concluído*.
+1. **Fonte única de estado:** leia `STATE.md` antes de agir e mantenha-o enxuto (< 500 linhas): *Em Andamento*, *Fila de Execução*, *Decisões Técnicas*, *Histórico Concluído*.
 2. **Leitura cirúrgica:** não varra o repositório. Leia `STATE.md`, a seção pertinente de `docs/SPEC.md` e os arquivos citados.
-3. **Pedido ambíguo ou sem contrato em `docs/SPEC.md`:** pare e faça perguntas objetivas antes de gerar código.
+3. **Pedido ambíguo ou sem contrato em `docs/SPEC.md`:** pare e use a skill `grill-me` antes de gerar código, para esclarecer a tarefa sem rodeios. Sem ela, faça 2 a 3 perguntas objetivas por vez.
 4. **Saída limpa:** no chat, só diffs ou resumos. Filtre saída de terminal (`-q`, `--silent`, `tail -n 20`).
 5. **`README.md` de módulo:** ao criar um módulo relevante em `src/`, gere um `README.md` < 200 linhas com *Propósito*, *Arquivos Principais*, *Contratos (Entrada/Saída)* e *Como Testar*.

@@ -13,7 +13,7 @@ O **`init_project_model_ia`** é um template base para iniciar projetos de softw
 **Você não precisa saber usar skills, comandos ou o fluxo.** A IA conduz: avisa quando está usando um procedimento e, no fim de toda resposta, diz exatamente o que você deve digitar ou fazer em seguida (bloco `### Próximo Passo`).
 
 Ele combina quatro pilares:
-1. **Descoberta antes do código (Fase 0):** uma entrevista estruturada esclarece escopo, bordas e o que fica fora do MVP antes de gerar código.
+1. **Descoberta antes do código (Fase 0):** uma entrevista estruturada (`grill-me`) esclarece escopo, bordas e o que fica fora do MVP antes de gerar código.
 2. **Especificação e memória viva (`docs/SPEC.md` + `STATE.md`):** estado, decisões e fila de tarefas ficam em Markdown enxuto, permitindo retomar em conversas limpas sem reenviar histórico longo.
 3. **Execução em fatias verticais com TDD (Fase 1):** cada tarefa segue `Red → Green → Refactor`, com a menor mudança que resolve (sem abstrações ou dependências desnecessárias).
 4. **Guia na tela:** a sessão orienta o usuário o tempo todo, sem exigir conhecimento do fluxo.
@@ -28,7 +28,7 @@ Ele combina quatro pilares:
 | [`START_HERE.md`](START_HERE.md) | Resumo rápido para iniciar e conduzir o projeto no chat. |
 | [`STATE.md`](STATE.md) | Memória viva: fase atual, foco ativo, fila de execução, decisões e histórico. |
 | [`docs/SPEC.md`](docs/SPEC.md) | Especificação técnica, escopo do MVP, fora de escopo e contratos. |
-| [`.agents/skills/discovery-interview/SKILL.md`](.agents/skills/discovery-interview/SKILL.md) | Procedimento da Fase 0 (entrevista de descoberta). Não exige instalar nada. |
+| [`.agents/skills/discovery-interview/SKILL.md`](.agents/skills/discovery-interview/SKILL.md) | Procedimento da Fase 0: usa `grill-me` (recomendada) e tem roteiro próprio se ela não estiver instalada. |
 | [`.agents/skills/spec-tdd-flow/SKILL.md`](.agents/skills/spec-tdd-flow/SKILL.md) | Procedimento da Fase 1 (fatias verticais, TDD e simplicidade). |
 | `.gitignore`, `.geminiignore`, `.antigravityignore` | Evitam versionar ou ler builds, dependências e segredos. |
 
@@ -46,7 +46,15 @@ rm -rf .git && git init
 ```
 
 ### 2. Abra a pasta no agente de sua preferência
-Claude Code, Codex ou Antigravity. Nada precisa ser instalado além do próprio agente.
+Claude Code, Codex ou Antigravity.
+
+**(Recomendado) Instale a skill `grill-me`** uma vez. Ela faz a entrevista crítica que evita dar voltas no mesmo problema e esclarece a tarefa; a IA a aciona sozinha, você nunca precisa chamá-la:
+
+```bash
+npx skills add mattpocock/skills --skill grill-me -g
+```
+
+> Sem ela, a IA avisa em 1 linha e conduz a entrevista por conta própria, com o roteiro de [`discovery-interview`](.agents/skills/discovery-interview/SKILL.md).
 
 ### 3. Inicie a Fase 0 (Descoberta)
 Digite no chat:
@@ -55,7 +63,7 @@ Digite no chat:
 iniciar
 ```
 
-A IA entrevista você (2 a 3 perguntas por vez) para definir problema, stack, escopo do MVP e contratos. Depois de você aprovar, ela preenche [`AGENTS.md`](AGENTS.md), [`docs/SPEC.md`](docs/SPEC.md), [`STATE.md`](STATE.md) e este `README.md` (já removendo estas instruções).
+A IA entrevista você (com `grill-me`, sem você pedir) para definir problema, stack, escopo do MVP e contratos. Depois de você aprovar, ela preenche [`AGENTS.md`](AGENTS.md), [`docs/SPEC.md`](docs/SPEC.md), [`STATE.md`](STATE.md) e este `README.md` (já removendo estas instruções).
 
 ### 4. Execute a Fase 1 (Implementação com TDD)
 A IA vai pedir que você comece uma conversa limpa e dirá o comando certo para o seu agente. Em seguida, digite:

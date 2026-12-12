@@ -1,22 +1,26 @@
 ---
 name: discovery-interview
-description: Fase 0. Entrevista o usuário para definir problema, escopo do MVP, stack e contratos, e preenche AGENTS.md, README.md, docs/SPEC.md e STATE.md. Use quando STATE.md estiver em "0 - Descoberta".
+description: Fase 0. Conduz a entrevista de descoberta (com a skill grill-me) e preenche AGENTS.md, README.md, docs/SPEC.md e STATE.md. Use quando STATE.md estiver em "0 - Descoberta".
 ---
 Procedimento da Fase 0. O usuário pode ser leigo: pergunte em linguagem simples e proponha uma sugestão padrão quando ele não souber responder.
 
-## Como conduzir
-1. Abra com: `🔧 Procedimento: entrevista de descoberta — vou te fazer perguntas para definir o projeto antes de escrever código. Responda em texto livre.`
-2. Faça **2 a 3 perguntas objetivas por vez**, nunca um formulário gigante. Questione ambiguidades e casos de borda.
-3. Cubra, nesta ordem:
-   - Problema e quem usa. O que acontece hoje sem o sistema.
-   - **Escopo do MVP** (o mínimo útil) e **o que fica fora dele**.
-   - Stack e onde roda. Se o usuário não souber, recomende uma opção simples e justifique em 1 linha.
-   - Contratos: dados de entrada e saída, APIs, formatos.
-   - Casos de borda e riscos (erros, dados inválidos, segurança, privacidade).
-   - Comandos de build, teste pontual e lint da stack escolhida.
-4. Pare de perguntar quando conseguir preencher tudo abaixo sem chutar.
+## 1. Entrevista
+Abra com: `🔧 Procedimento: entrevista de descoberta (grill-me) — vou te fazer perguntas para definir o projeto antes de escrever código. Responda em texto livre.`
 
-## Ao terminar
+- **Skill `grill-me` disponível:** use-a você mesmo (o usuário não precisa pedir). Ela conduz a entrevista até o projeto ficar claro.
+- **Skill ausente:** avise em 1 linha que ela pode ser ativada em *Customizations* (Antigravity) ou instalada com `npx skills add mattpocock/skills --skill grill-me -g`, marcando como `👉 Ação sua (opcional)`. Sem esperar resposta, conduza você mesmo uma entrevista crítica: 2 a 3 perguntas objetivas por vez, questionando ambiguidades, casos de borda e o que fica fora do MVP.
+
+Sem `grill-me` ou com ele, a entrevista precisa cobrir:
+- Problema e quem usa. O que acontece hoje sem o sistema.
+- **Escopo do MVP** (o mínimo útil) e **o que fica fora dele**.
+- Stack e onde roda. Se o usuário não souber, recomende uma opção simples e justifique em 1 linha.
+- Contratos: dados de entrada e saída, APIs, formatos.
+- Casos de borda e riscos (erros, dados inválidos, segurança, privacidade).
+- Comandos de build, teste pontual e lint da stack escolhida.
+
+Pare de perguntar quando conseguir preencher tudo abaixo sem chutar. Se o usuário repetir o mesmo ponto sem avançar, resuma o que já está decidido, proponha uma opção e peça só um "sim" ou "ajuste".
+
+## 2. Ao terminar
 1. Mostre um resumo curto (problema, MVP, fora de escopo, stack) e peça: `👉 Ação sua: responda "aprovado" ou diga o que ajustar.`
 2. Após a aprovação, escreva:
    - `AGENTS.md`, seção 1: projeto, stack, comandos.

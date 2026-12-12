@@ -8,7 +8,7 @@
 ---
 
 ## Em Andamento (Foco Ativo)
-- **Objetivo:** Definir escopo, stack e contratos iniciais via entrevista de descoberta (`discovery-interview`).
+- **Objetivo:** Definir escopo, stack e contratos iniciais via `grill-me` (procedimento `discovery-interview`).
 - **Arquivos Alvo:** `AGENTS.md`, `README.md`, `docs/SPEC.md`, `STATE.md`
 - **Subtarefas:**
   - [ ] Responder às perguntas de descoberta
