@@ -1,12 +1,7 @@
-# Regras do Projeto
+# Antigravity / Gemini
 
-## 1. Identidade e Comandos
-- **Projeto:** [PREENCHER_NA_FASE_1]
-- **Stack:** [PREENCHER_NA_FASE_1]
-- **Build:** `[PREENCHER]` | **Teste pontual:** `[PREENCHER]` | **Lint:** `[PREENCHER]`
+As regras deste projeto estão em `AGENTS.md` (fonte única). Se ele já estiver carregado, não o repita; senão, leia-o agora e siga-o.
 
-## 2. Protocolo de Economia de Tokens e Organização
-1. **Fonte única de estado:** Leia sempre `@STATE.md` antes de agir e mantenha-o enxuto (< 1000 linhas), atualizando *Em Andamento*, *Fila de Execução*, *Decisões Técnicas* e *Histórico Concluído*.
-2. **Leitura cirúrgica:** Não varra o repositório inteiro. Leia apenas `@STATE.md`, `@docs/SPEC.md` e arquivos citados com `@`.
-4. **Padrão de `README.md`:** Ao criar novos módulos ou diretórios relevantes em `src/`, gere um `README.md` enxuto (< 200 linhas) contendo apenas: *Propósito*, *Arquivos Principais*, *Contratos (Entrada/Saída)* e *Como Testar*.
-5. **Saída limpa:** Mostre apenas diffs ou resumos objetivos no chat. Filtre saídas de terminal (`-q`, `--silent` ou `tail -n 20`).
+- Os procedimentos em `.agents/skills/` são skills nativas do Antigravity.
+- Para contexto limpo, o usuário abre uma **New Conversation**.
+- Não coloque regras aqui; edite `AGENTS.md`.

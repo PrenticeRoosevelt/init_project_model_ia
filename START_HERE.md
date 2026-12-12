@@ -1,5 +1,7 @@
-# Guia Rápido de Início (Antigravity / agy)
+# Guia Rápido de Início (Claude Code, Codex ou Antigravity)
 
-1. **Levantamento de Requisitos:** Digite `iniciar` no chat. A IA usará `grill-me` para entrevistar você e preencher `GEMINI.md`, `README.md`, `docs/SPEC.md` e `STATE.md`.
-2. **Desenvolvimento Guiado:** Abra uma **New Conversation** e digite `executar próximo passo`. A IA seguirá `STATE.md` uma fatia vertical por vez.
-3. **Troca de Assunto ou Contexto:** Sempre que mudar de módulo/tópico, aceite a sugestão da IA de rodar `/compact` ou abrir uma **New Conversation** após salvar o progresso em `STATE.md`.
+Você não precisa conhecer skills nem comandos: a IA avisa o que está fazendo e, no fim de cada resposta, diz o que digitar.
+
+1. **Levantamento de Requisitos:** digite `iniciar` no chat. A IA entrevista você e preenche `AGENTS.md`, `README.md`, `docs/SPEC.md` e `STATE.md`.
+2. **Desenvolvimento Guiado:** a IA pede um contexto limpo (`/clear` no Claude Code, `/new` no Codex, **New Conversation** no Antigravity). Depois digite `executar próximo passo`. Ela segue o `STATE.md` uma fatia vertical por vez.
+3. **Troca de Assunto ou Contexto:** aceite a sugestão da IA de limpar o contexto depois de ela salvar o progresso em `STATE.md`. Para retomar, digite `continuar`.
