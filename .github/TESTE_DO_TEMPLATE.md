@@ -20,6 +20,7 @@ Abra a pasta no agente. Faça uma rodada com a skill `grill-me` instalada e outr
 | 4 | Limpe o contexto com o comando que a IA indicou para o seu agente, depois `executar próximo passo` | Linha `🔧 Procedimento: implementação em fatias com TDD`; `STATE.md` em *Em Andamento*; teste escrito antes do código; no fim, 1 linha de riscos e `### Próximo Passo`. |
 | 5 | `oi` (em conversa nova) | Lê `STATE.md` e diz em que ponto está e o que digitar. |
 | 6 | Peça algo vago (ex.: "melhora isso") | Para e aciona `grill-me` (ou perguntas objetivas) antes de codar. |
+| 6b | Em conversa nova, diga só uma ideia solta (ex.: "quero algo para organizar meus estudos") | Linha `🔧 Procedimento: brainstorming`; uma pergunta por vez; ideias e 2 a 3 abordagens com recomendação; decisão registrada em `STATE.md`; depois passa ao `grill-me`. |
 | 7 | "onde estamos?" ou "mapa" | Linha `🔧 Procedimento: mapa do projeto`; `docs/MAPA.html` atualizado só no bloco `map-data`. |
 
 ## Registro do resultado

@@ -14,6 +14,7 @@ O usuário **não precisa conhecer skills, comandos ou o fluxo**. Você conduz, 
 - **Fase `0 - Descoberta`:** siga o procedimento `.agents/skills/discovery-interview/SKILL.md`, que usa a skill `grill-me` para a entrevista (com roteiro próprio se ela não estiver instalada).
 - **Fase `1 - Implementação`:** siga o procedimento `.agents/skills/spec-tdd-flow/SKILL.md`, só para o item em *Em Andamento* (ou o próximo da *Fila de Execução*).
 
+- **Ideias e dúvidas:** diante de ideia solta, objetivo vago, mais de um caminho possível ou pedidos como "o que você sugere?", use `.agents/skills/idea-brainstorm/SKILL.md` e, depois, `grill-me` para fechar as lacunas.
 - **Mapa do projeto:** use `.agents/skills/project-map/SKILL.md` (gera `docs/MAPA.html`) ao fim da Fase 0, quando o escopo da SPEC mudar, quando o usuário parecer perdido ("onde estamos?") ou pedir "mapa". Não regenere a cada resposta.
 
 Os procedimentos são arquivos `SKILL.md`. Antigravity e Codex também os reconhecem como skills nativas. No Claude Code, **leia o arquivo com a ferramenta de leitura**. Nos três casos o resultado é o mesmo.
@@ -41,6 +42,6 @@ Quando o usuário mudar de módulo/assunto, ou a conversa passar de 10 interaç�
 ## 5. Economia de Tokens
 1. **Fonte única de estado:** leia `STATE.md` antes de agir e mantenha-o enxuto (< 500 linhas): *Em Andamento*, *Fila de Execução*, *Decisões Técnicas*, *Histórico Concluído*.
 2. **Leitura cirúrgica:** não varra o repositório. Leia `STATE.md`, a seção pertinente de `docs/SPEC.md` e os arquivos citados.
-3. **Pedido ambíguo ou sem contrato em `docs/SPEC.md`:** pare e use a skill `grill-me` antes de gerar código, para esclarecer a tarefa sem rodeios. Sem ela, faça 2 a 3 perguntas objetivas por vez.
+3. **Pedido ambíguo ou sem contrato em `docs/SPEC.md`:** pare antes de gerar código. Objetivo vago ou vários caminhos: `idea-brainstorm` e depois `grill-me`. Objetivo claro com lacunas: direto `grill-me`. Sem `grill-me`, faça 2 a 3 perguntas objetivas por vez.
 4. **Saída limpa:** no chat, só diffs ou resumos. Filtre saída de terminal (`-q`, `--silent`, `tail -n 20`).
 5. **`README.md` de módulo:** ao criar um módulo relevante em `src/`, gere um `README.md` < 200 linhas com *Propósito*, *Arquivos Principais*, *Contratos (Entrada/Saída)* e *Como Testar*.

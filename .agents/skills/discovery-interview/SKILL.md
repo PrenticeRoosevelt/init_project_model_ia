@@ -7,6 +7,7 @@ Procedimento da Fase 0. O usuário pode ser leigo: pergunte em linguagem simples
 ## 1. Entrevista
 Abra com: `🔧 Procedimento: entrevista de descoberta (grill-me) — vou te fazer perguntas para definir o projeto antes de escrever código. Responda em texto livre.`
 
+- **Ideia solta** (o usuário não consegue dizer o problema e o MVP em duas frases): comece pelo procedimento `.agents/skills/idea-brainstorm/SKILL.md` e só depois use o `grill-me`. Se o objetivo já está claro, vá direto à entrevista abaixo.
 - **Skill `grill-me` disponível:** use-a você mesmo (o usuário não precisa pedir). Ela conduz a entrevista até o projeto ficar claro.
 - **Skill ausente:** avise em 1 linha que ela pode ser ativada em *Customizations* (Antigravity) ou instalada com `npx skills add mattpocock/skills --skill grill-me -g`, marcando como `👉 Ação sua (opcional)`. Sem esperar resposta, conduza você mesmo uma entrevista crítica: 2 a 3 perguntas objetivas por vez, questionando ambiguidades, casos de borda e o que fica fora do MVP.
 

@@ -5,7 +5,7 @@ description: Fase 1. Executa uma tarefa do STATE.md em fatias verticais com TDD,
 Abra a resposta com: `🔧 Procedimento: implementação em fatias com TDD — vou trabalhar na tarefa [ID] sem precisar de nada de você, salvo se eu perguntar.`
 
 ## Ao executar uma tarefa
-1. Leia `STATE.md` e apenas a seção correspondente de `docs/SPEC.md`. Se a tarefa estiver vaga ou faltar contrato, pare e use a skill `grill-me` (avisando o usuário) antes de codar; sem ela, faça perguntas objetivas.
+1. Leia `STATE.md` e apenas a seção correspondente de `docs/SPEC.md`. Se a tarefa estiver vaga, tiver mais de um caminho razoável ou faltar contrato, pare e siga `AGENTS.md` seção 5.3 (brainstorming e `grill-me`, avisando o usuário) antes de codar.
 2. Registre a tarefa em **Em Andamento (Foco Ativo)** no `STATE.md`, listando arquivos alvo e subtarefas.
 3. Antes de escrever código, liste onde a mudança precisa chegar: chamadores, testes, configs, exports. Isso faz parte do escopo; funcionalidade extra não faz.
 4. Implemente em fatias verticais curtas (TDD): teste mínimo (Red) → código mínimo (Green) → rode o teste pontual e o lint (Refactor). Mudança trivial (texto, config, renomeação) dispensa teste novo.

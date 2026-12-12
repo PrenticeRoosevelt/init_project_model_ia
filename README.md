@@ -13,7 +13,7 @@ O **`init_project_model_ia`** é um template base para iniciar projetos de softw
 **Você não precisa saber usar skills, comandos ou o fluxo.** A IA conduz: avisa quando está usando um procedimento e, no fim de toda resposta, diz exatamente o que você deve digitar ou fazer em seguida (bloco `### Próximo Passo`).
 
 Ele combina cinco pilares:
-1. **Descoberta antes do código (Fase 0):** uma entrevista estruturada (`grill-me`) esclarece escopo, bordas e o que fica fora do MVP antes de gerar código.
+1. **Descoberta antes do código (Fase 0):** brainstorming e entrevista estruturada (`grill-me`) esclarecem escopo, bordas e o que fica fora do MVP antes de gerar código.
 2. **Especificação e memória viva (`docs/SPEC.md` + `STATE.md`):** estado, decisões e fila de tarefas ficam em Markdown enxuto, permitindo retomar em conversas limpas sem reenviar histórico longo.
 3. **Execução em fatias verticais com TDD (Fase 1):** cada tarefa segue `Red → Green → Refactor`, com a menor mudança que resolve (sem abstrações ou dependências desnecessárias).
 4. **Mapa do projeto:** um mapa mental (`docs/MAPA.html`) mostra o projeto de relance, sem instalar nada nem enviar dados a terceiros.
@@ -31,6 +31,7 @@ Ele combina cinco pilares:
 | [`docs/SPEC.md`](docs/SPEC.md) | Especificação técnica, escopo do MVP, fora de escopo e contratos. |
 | [`.agents/skills/discovery-interview/SKILL.md`](.agents/skills/discovery-interview/SKILL.md) | Procedimento da Fase 0: usa `grill-me` (recomendada) e tem roteiro próprio se ela não estiver instalada. |
 | [`.agents/skills/spec-tdd-flow/SKILL.md`](.agents/skills/spec-tdd-flow/SKILL.md) | Procedimento da Fase 1 (fatias verticais, TDD e simplicidade). |
+| [`.agents/skills/idea-brainstorm/SKILL.md`](.agents/skills/idea-brainstorm/SKILL.md) | Brainstorming nativo: entende o objetivo, traz ideias e alternativas e abre caminho para o `grill-me`. A IA aciona sozinha. |
 | [`.agents/skills/project-map/SKILL.md`](.agents/skills/project-map/SKILL.md) | Gera `docs/MAPA.html`, mapa mental interativo do projeto que abre offline no navegador. A IA aciona sozinha, ou quando você pedir "mapa". |
 | [`.github/TESTE_DO_TEMPLATE.md`](.github/TESTE_DO_TEMPLATE.md) | Roteiro para quem edita o template testar o fluxo nos três agentes. |
 | `.gitignore`, `.geminiignore`, `.antigravityignore` | Evitam versionar ou ler builds, dependências e segredos. |
@@ -89,7 +90,8 @@ Ao mudar de módulo ou quando a conversa ficar longa, a IA salva o ponto de reto
 Depois, digite `continuar`.
 
 ## Créditos
-As regras de simplicidade da Fase 1 são adaptadas da skill [ponytail](https://github.com/DietrichGebert/ponytail) (licença MIT).
+- As regras de simplicidade da Fase 1 são adaptadas da skill [ponytail](https://github.com/DietrichGebert/ponytail) (licença MIT).
+- O brainstorming é inspirado na skill `brainstorming` do projeto [superpowers](https://github.com/obra/superpowers).
 
 ---
 <!-- FIM_INSTRUCOES_TEMPLATE -->
